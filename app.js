@@ -16,14 +16,12 @@ app.set('view engine', 'html');
 app.use(bodyParser.urlencoded({ extended: true }));
 
 const uri = process.env.mongoURI;
-mongoose.connect(uri, {
-        useNewUrlParser: true,
-        useUnifiedTopology: true
-    })
-    .then(() => {
-        console.log('MongoDB Connected…')
-    })
-    .catch(err => console.log(err));
+mongoose.connect('mongodb://localhost:27017/todoapp', {
+    useNewUrlParser: true,
+    useUnifiedTopology: true
+})
+.then(() => console.log('MongoDB Connected…'))
+.catch(err => console.log(err));
 
 const port = process.env.PORT || 5000;
 
